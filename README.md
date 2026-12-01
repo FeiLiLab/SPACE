@@ -31,8 +31,8 @@ The SPACE atlas provides the first systematic roadmap for dissecting the spatial
 Given the large dataset size, the pipeline requires a Linux platform with sufficient RAM to support the computational workload. 
 In our analysis, we used a Linux server with the following specifications: an Intel® Xeon® Gold 5318Y CPU @ 2.10 GHz and 1024 GB of RAM.
 # Installation guide
-R packages required for the pipeline can be installed from CRAN (https://cran.r-project.org/) using the install.packages() function, or from Bioconductor (https://bioconductor.org/) using the BiocManager::install() function.
-We used conda to manage python packages, python packages can be installed with conda install and pip install.
+R packages required for the pipeline can be installed from CRAN (https://cran.r-project.org/) using the 'install.packages()' function, or from Bioconductor (https://bioconductor.org/) using the 'BiocManager::install()' function.
+We used conda to manage python packages, python packages can be installed with 'conda install' and 'pip install'.
 # Packages
 # Pyhton base and python packages:
 - python (version 3.11.6 for NMF, version 3.8.20 for pySCENIC, version 3.13.5 for scanpy)
@@ -97,3 +97,13 @@ We used conda to manage python packages, python packages can be installed with c
 - WGCNA (version 1.7.3)
 # Other softwares
 - Xenium Explorer (version 4.4.0)
+# Typical install time
+- Installation of all required Python and R packages, as well as associated software, typically takes 1–2 hours, depending on hardware performance and network speed.
+# Demo
+- Rather than providing a down-sampled toy or demo dataset, we provide access to the complete deposited datasets so that the code in this repository can be executed on the real data used to generate the published results.
+
+- Processed Xenium 5K spatial transcriptomics data (RDS) are available in OMIX ([https://ngdc.cncb.ac.cn/omix/releaseList](https://ngdc.cncb.ac.cn/omix/releaseList)) under accession OMIX014642. Raw bulk RNA-seq and scRNA-seq data are deposited in GSA-Human ([https://ngdc.cncb.ac.cn/gsa-human/](https://ngdc.cncb.ac.cn/gsa-human/)) or GSA ([https://ngdc.cncb.ac.cn/gsa/](https://ngdc.cncb.ac.cn/gsa/)) under accessions HRA016533, CRA052282, and CRA044774, respectively, with corresponding processed data available in OMIX under OMIX014682, OMIX022318, and OMIX017285. The human reference genome (GRCh38.primary_assembly.genome.fa.gz, GENCODE Release 47) is available from [https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_47/GRCh38.primary_assembly.genome.fa.gz](https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_47/GRCh38.primary_assembly.genome.fa.gz).
+
+# Expected run time
+- The complete analytical workflow (Steps 01–14) is expected to take approximately 2–3 days on a typical Linux server, depending on hardware specifications, including CPU performance, available memory (RAM), and computational resources.
+Among all steps, Step 01 (Pre-processing and cell-type annotation of Xenium Prime 5K data) and Step 06 (Inference of gene regulatory networks using pySCENIC) are the most computationally intensive and account for a substantial proportion of the total runtime.
